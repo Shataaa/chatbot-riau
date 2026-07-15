@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chatbot Cerita Rakyat Riau</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="landing-navbar">
+
+        <div class="landing-logo">
+            Cerita Rakyat Riau
+        </div>
+
+        <a href="/chatbot">
+            Chatbot
+        </a>
+
+    </nav>
+
+
+
+    <!-- HERO -->
+
+    <section class="landing-hero">
+
+        <div class="landing-hero-text">
+
+            <h1>
+                Chatbot Cerita Rakyat Riau
+            </h1>
+
+            <p>
+
+                Eksplorasi kekayaan budaya Riau melalui chatbot
+                berbasis Artificial Intelligence.
+                Dapatkan informasi mengenai tokoh, alur,
+                konflik, latar, dan pesan moral dari berbagai
+                cerita rakyat daerah Riau.
+
+            </p>
+
+            <a href="/chatbot" class="landing-button">
+                Mulai Bertanya
+            </a>
+
+        </div>
+
+        <div class="landing-hero-image">
+
+            <img
+                src="{{ url_for('static', filename='img/riau.jpg') }}"
+                alt="Budaya Riau">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+
+    <section class="landing-about">
+
+        <h2>
+            Tentang Sistem
+        </h2>
+
+        <p>
+
+            Chatbot Cerita Rakyat Riau merupakan sistem berbasis
+            <strong>Artificial Intelligence (AI)</strong> yang dikembangkan
+            untuk membantu pengguna memperoleh informasi mengenai
+            cerita rakyat daerah Riau secara interaktif.
+
+            Sistem ini menerapkan pendekatan
+            <strong>Retrieval Augmented Generation (RAG)</strong>
+            dengan memanfaatkan dataset sebanyak 22 cerita rakyat
+            Riau sebagai sumber pengetahuan chatbot.
+
+            Pada proses pencarian informasi, sistem menggunakan
+            model embedding
+
+            <a href="https://huggingface.co/collections/intfloat/multilingual-e5-text-embeddings"
+                target="_blank"
+                class="model-link">
+
+                <strong>Intfloat Multilingual-E5</strong>
+
+            </a>
+
+            dari Hugging Face untuk mengubah teks menjadi
+            representasi vektor.
+
+            Selanjutnya, hasil embedding disimpan dan dilakukan
+            pencarian kemiripan informasi menggunakan
+
+            <strong>FAISS (Facebook AI Similarity Search)</strong>
+
+            untuk menemukan bagian cerita yang paling relevan
+            berdasarkan pertanyaan pengguna.
+
+            Dengan kombinasi model embedding dan FAISS,
+            chatbot mampu memberikan informasi mengenai tokoh,
+            alur cerita, konflik, latar, serta pesan moral
+            dari cerita rakyat Riau secara lebih akurat.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- FITUR -->
+
+    <section class="landing-feature">
+
+        <h2>
+            Fitur Chatbot
+        </h2>
+
+        <div class="landing-card-container">
+
+            <div class="landing-card">
+
+                <h3>
+                    📚 Dataset Cerita Rakyat
+                </h3>
+
+                <p>
+
+                    Menggunakan 22 cerita rakyat Riau
+                    sebagai sumber pengetahuan chatbot.
+
+                </p>
+
+            </div>
+
+            <div class="landing-card">
+
+                <h3>
+                    🧠 Embedding Model
+                </h3>
+
+                <p>
+
+                    Menggunakan model
+
+                    <a href="https://huggingface.co/collections/intfloat/multilingual-e5-text-embeddings"
+                        target="_blank"
+                        class="model-link">
+
+                        Intfloat Multilingual-E5
+
+                    </a>
+
+                    untuk memahami kemiripan makna teks.
+
+                </p>
+
+            </div>
+
+            <div class="landing-card">
+
+                <h3>
+                    🔎 FAISS Retrieval
+                </h3>
+
+                <p>
+
+                    Menggunakan FAISS untuk melakukan
+                    pencarian informasi cerita yang relevan
+                    berdasarkan pertanyaan pengguna.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ANGGOTA -->
+
+    <section class="landing-team">
+
+        <h2>
+            Anggota Kelompok
+        </h2>
+
+        <div class="landing-member-container">
+
+            <div class="landing-member">
+
+                <img
+                    src="{{ url_for('static', filename='img/anggota1.jpg') }}"
+                    alt="Muhammad Rafie Shata">
+
+                <h3>
+                    Muhammad Rafie Shata
+                </h3>
+
+                <p>
+                    NIM: 2355301142
+                </p>
+
+            </div>
+
+            <div class="landing-member">
+
+                <img
+                    src="{{ url_for('static', filename='img/anggota2.jpeg') }}"
+                    alt="Muhammad Daffa Rizky Hidayat">
+
+                <h3>
+                    Muhammad Daffa Rizky Hidayat
+                </h3>
+
+                <p>
+                    NIM: 2355301128
+                </p>
+
+            </div>
+
+            <div class="landing-member">
+
+                <img
+                    src="{{ url_for('static', filename='img/anggota3.jpeg') }}"
+                    alt="Athira Putri Tilani">
+
+                <h3>
+                    Athira Putri Tilani
+                </h3>
+
+                <p>
+                    NIM: 2255301023
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer class="landing-footer">
+
+        <p>
+            © 2026 Chatbot Cerita Rakyat Riau
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

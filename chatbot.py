@@ -7,7 +7,7 @@
 import pickle
 import faiss
 import numpy as np
-
+import os
 from sentence_transformers import SentenceTransformer
 
 
@@ -36,10 +36,14 @@ print("Embedding model siap")
 
 print("Memuat FAISS index...")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-faiss_index = faiss.read_index(
+INDEX_PATH = os.path.join(
+    BASE_DIR,
     "cerita_rakyat_riau.index"
 )
+
+faiss_index = faiss.read_index(INDEX_PATH)
 
 
 
@@ -55,8 +59,13 @@ print(
 # =========================================================================
 
 
+METADATA_PATH = os.path.join(
+    BASE_DIR,
+    "chunk_metadata.pkl"
+)
+
 with open(
-    "chunk_metadata.pkl",
+    METADATA_PATH,
     "rb"
 ) as f:
 
@@ -100,7 +109,7 @@ def get_story_list():
 def retrieve_context(
         query,
         k=3,
-        threshold=0.95
+        threshold=0.80
 ):
 
 

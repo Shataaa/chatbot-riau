@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Chatbot Cerita Rakyat Riau
+    </title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <a href="/" class="back-home">
+            ← Kembali ke Halaman Utama
+        </a>
+
+        <div class="chat-header">
+
+            <h1>
+                Chatbot Cerita Rakyat Riau
+            </h1>
+
+            <p>
+                Tanya informasi cerita rakyat daerah Riau
+            </p>
+
+            <p>
+                Judul cerita yang tersedia:
+            </p>
+
+            <div class="judul-list">
+
+                <span>1. Tuanku Datuk Panglima Nyarang</span>
+
+                <span>2. Rawang Tekuluk</span>
+
+                <span>3. Raja Aniaya dan Pawang Rusa</span>
+
+                <span>4. Saudagar Kaya</span>
+
+                <span>5. Batu Gajah</span>
+
+                <span>6. Ulak Patian dan Toi Burong Kwayang</span>
+
+                <span>7. Muslihat Si Lanca</span>
+
+                <span>8. Asal Usul Pulau Halang</span>
+
+                <span>9. Sabariah</span>
+
+                <span>10. Bujang Sati</span>
+
+                <span>11. Hikayat Kepenuhan</span>
+
+                <span>12. Si Kelingking Sakti</span>
+
+                <span>13. Raja Kasan Mandi dan Putri Siti Jungmasari</span>
+
+                <span>14. Buyung Kocik</span>
+
+                <span>15. Si Bujang Miskin</span>
+
+                <span>16. Malin Deman dan Putri Bungsu</span>
+
+                <span>17. Raja Kari</span>
+
+                <span>18. Putri Sri Bunga Tanjung</span>
+
+                <span>19. Gadis Muda Cik Inam</span>
+
+                <span>20. Pak Senik</span>
+
+                <span>21. Datuok Jabok Panglima Tinggi</span>
+
+                <span>22. Penghulu Tiga Lorong</span>
+
+            </div>
+
+        </div>
+
+        <div class="chat-box" id="chat-box">
+
+            <div class="bot-message">
+
+                Halo! Saya chatbot cerita rakyat Riau.
+
+                <br><br>
+
+                Silakan tanyakan tentang:
+
+                <ul>
+
+                    <li>Ringkasan cerita</li>
+
+                    <li>Tokoh</li>
+
+                    <li>Konflik</li>
+
+                    <li>Latar</li>
+
+                    <li>Pesan moral</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                class="chat-input"
+                type="text"
+                id="user-input"
+                autocomplete="off"
+                placeholder="Contoh: Ringkasan cerita Raja Kari">
+
+            <button
+                class="chat-button"
+                onclick="sendMessage()">
+
+                Kirim
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+
+        document.getElementById("user-input").addEventListener("keypress", function(event){
+
+            if(event.key === "Enter"){
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
